@@ -272,12 +272,22 @@ jobs:
           elapsed=$(($(date +%s) - started))
           test "${elapsed}" -lt 30
           test "$(docker inspect enterpipelite-reference --format='{{.State.ExitCode}}')" = "0"
-      - name: Render and validate Kubernetes manifests client-side
+      - name: Render and validate Kubernetes manifests offline
         shell: bash
         run: |
           kubectl kustomize templates/container_app/k8s/base > /tmp/rendered.yaml
-          kubectl create --dry-run=client --validate=false -o yaml -f /tmp/rendered.yaml
-          kubectl create --dry-run=client --validate=false -o yaml -f templates/container_app/k8s/raw.yaml
+          ruby -e '
+            require "yaml"
+            ARGV.each do |path|
+              documents = YAML.load_stream(File.read(path), aliases: false).compact
+              abort "#{path}: no Kubernetes objects" if documents.empty?
+              documents.each_with_index do |object, index|
+                unless object.is_a?(Hash) && object["apiVersion"] && object["kind"] && object.dig("metadata", "name")
+                  abort "#{path}: document #{index + 1} is not a Kubernetes object"
+                end
+              end
+            end
+          ' /tmp/rendered.yaml templates/container_app/k8s/raw.yaml
           grep -q startupProbe /tmp/rendered.yaml
           grep -q readinessProbe /tmp/rendered.yaml
           grep -q livenessProbe /tmp/rendered.yaml
