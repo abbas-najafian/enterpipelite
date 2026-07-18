@@ -279,7 +279,7 @@ jobs:
           ruby -e '
             require "yaml"
             ARGV.each do |path|
-              documents = YAML.load_stream(File.read(path), aliases: false).compact
+              documents = YAML.safe_load_stream(File.read(path), aliases: false).compact
               abort "#{path}: no Kubernetes objects" if documents.empty?
               documents.each_with_index do |object, index|
                 unless object.is_a?(Hash) && object["apiVersion"] && object["kind"] && object.dig("metadata", "name")
