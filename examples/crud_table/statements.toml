@@ -1,0 +1,5 @@
+[statements]
+get_product = "SELECT id, name, price FROM products WHERE id = :product_id"
+create_product = "INSERT INTO products (name, price) VALUES (:name, :price) RETURNING id, name, price"
+update_product = "UPDATE products SET name = :name, price = :price WHERE id = :product_id RETURNING id, name, price"
+delete_product = "DELETE FROM products WHERE id = :product_id"

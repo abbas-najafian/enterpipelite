@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: enterpipelite-config
+data:
+  resources.json: |
+    {"resources": {}}
+  security.json: |
+    {"stores": {}, "auth_providers": {}, "rate_limiters": {}}
