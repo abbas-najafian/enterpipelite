@@ -45,9 +45,9 @@ dev = [
   "pip-audit>=2.7,<3",
   "pytest>=8.2.0,<10",
   "pytest-asyncio>=0.23.0,<2",
-  "pytest-cov>=5,<7",
+  "pytest-cov>=5,<8",
   "ruff>=0.5.0,<1",
-  "twine>=5,<7",
+  "twine>=5,<8",
   "uvicorn>=0.30.0,<1",
   "PyJWT[crypto]>=2.9.0,<3",
 ]
@@ -55,7 +55,7 @@ jwt = ["PyJWT[crypto]>=2.9.0,<3"]
 auth = ["PyJWT[crypto]>=2.9.0,<3"]
 security = ["PyJWT[crypto]>=2.9.0,<3"]
 server = ["uvicorn>=0.30.0,<1"]
-redis = ["redis>=5.0.0,<7"]
+redis = ["redis>=5.0.0,<9"]
 kafka = ["aiokafka>=0.10.0,<1"]
 sentry = ["sentry-sdk>=2.0.0,<3"]
 postgres = ["asyncpg>=0.29.0,<1"]
@@ -63,7 +63,7 @@ mysql = ["aiomysql>=0.2.0,<1"]
 mssql = ["aioodbc>=0.5.0,<1"]
 databases = ["asyncpg>=0.29.0,<1", "aiomysql>=0.2.0,<1", "aioodbc>=0.5.0,<1"]
 all = [
-  "redis>=5.0.0,<7",
+  "redis>=5.0.0,<9",
   "aiokafka>=0.10.0,<1",
   "sentry-sdk>=2.0.0,<3",
   "asyncpg>=0.29.0,<1",
